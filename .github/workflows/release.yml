@@ -150,7 +150,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       # The Dockerfile verifies itself: its final layer runs `doctor` and a real
       # fit, so a broken image fails the build rather than being published.
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: true

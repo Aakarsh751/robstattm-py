@@ -30,6 +30,9 @@ from robstattm_py._renv.probe import Probe
 #: Bumped when the on-disk layout changes in a way older state cannot describe.
 SCHEMA_VERSION = 1
 
+#: ``spec_hash`` of a state that points at an R the user already had.
+PINNED = "system"
+
 #: A lock older than this is assumed to belong to a process that died.
 STALE_LOCK_SECONDS = 6 * 60 * 60
 
@@ -191,6 +194,7 @@ class SetupLock:
 
 
 __all__ = [
+    "PINNED",
     "SCHEMA_VERSION",
     "STALE_LOCK_SECONDS",
     "LockedError",

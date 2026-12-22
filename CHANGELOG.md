@@ -4,6 +4,18 @@ Notable changes to RobStatTM-Py. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `robstattm-py setup --use-system-r` now has an effect. It recorded the chosen R, but the search for R never read the
+  record, so another R could still be used. The search for the R to record no longer returns the private R.
+
+### Notes
+
+- Checked with RobStatTM 1.0.13 from CRAN: the full test suite passes. Version numbers in docstrings (1.0.11) say when an
+  R function was read, not which version is required.
+
 ## [0.2.0], 2026-08-20
 
 ### Added

@@ -33,6 +33,7 @@ from robstattm_py._renv.errors import (
     RTooOldError,
 )
 from robstattm_py._renv.probe import Probe
+from robstattm_py._renv.state import PINNED, State
 from robstattm_py._renv.validate import MIN_R_VERSION, RHomeInfo, validate_r_home
 
 #: Environment variable pinning an exact R installation.
@@ -132,6 +133,14 @@ class DiscoveryResult:
 def _from_env_override(probe: Probe) -> list[Candidate]:
     raw = probe.environ.get(ENV_R_HOME, "").strip()
     return [Candidate(Path(raw), f"env:{ENV_R_HOME}")] if raw else []
+
+
+def _from_pinned(probe: Probe) -> list[Candidate]:
+    """The R recorded by ``robstattm-py setup --use-system-r``."""
+    pinned = State.load(probe)
+    if pinned.spec_hash != PINNED or not pinned.is_ready or not pinned.r_home:
+        return []
+    return [Candidate(Path(pinned.r_home), "pinned", "robstattm-py setup --use-system-r")]
 
 
 def _from_provisioned(probe: Probe) -> list[Candidate]:
@@ -417,6 +426,7 @@ def _from_subprocess(probe: Probe) -> list[Candidate]:
 #: any later substitution, which makes the chain effectively untestable.
 _RUNGS: tuple[tuple[str, str], ...] = (
     ("override", "_from_env_override"),
+    ("pinned", "_from_pinned"),
     ("provisioned", "_from_provisioned"),
     ("system", "_from_env_r_home"),
     ("system", "_from_conda"),
@@ -469,6 +479,8 @@ def discover(
 
     trace: list[CandidateResult] = []
     for kind, generator_name in _RUNGS:
+        if kind == "pinned" and mode != "auto":
+            continue
         if kind == "provisioned" and mode == "system":
             continue
         if kind == "system" and mode == "provisioned":

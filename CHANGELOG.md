@@ -6,6 +6,8 @@ Notable changes to RobStatTM-Py. Format based on
 
 ## [Unreleased]
 
+## [0.2.1], 2026-12-22
+
 ### Fixed
 
 - `robstattm-py setup --use-system-r` now has an effect. It recorded the chosen R, but the search for R never read the
@@ -322,5 +324,6 @@ Documented exit codes, and every error carries a concrete remedy.
 - `robcbi` is archived on CRAN, so the `cubinf` wrapper cannot be exercised
   without building it from the CRAN archive.
 
-[Unreleased]: https://github.com/Aakarsh751/robstattm-py/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Aakarsh751/robstattm-py/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Aakarsh751/robstattm-py/releases/tag/v0.2.1
 [0.1.0]: https://github.com/Aakarsh751/robstattm-py/releases/tag/v0.1.0

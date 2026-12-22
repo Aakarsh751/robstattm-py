@@ -136,7 +136,7 @@ Check it worked:
 python -c "import robstattm_py; print(robstattm_py.__version__)"
 ```
 
-That should print a version number such as `0.1.0`. It is fine that R is not
+That should print a version number such as `0.2.1`. It is fine that R is not
 installed yet, importing the package does not start R.
 
 > **On Linux, and you do not have R yet?** Use this instead for the second

@@ -4,6 +4,20 @@ Notable changes to RobStatTM-Py. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.2.1], 2026-12-22
+
+### Fixed
+
+- `robstattm-py setup --use-system-r` now has an effect. It recorded the chosen R, but the search for R never read the
+  record, so another R could still be used. The search for the R to record no longer returns the private R.
+
+### Notes
+
+- Checked with RobStatTM 1.0.13 from CRAN: the full test suite passes. Version numbers in docstrings (1.0.11) say when an
+  R function was read, not which version is required.
+
 ## [0.2.0], 2026-08-20
 
 ### Added
@@ -310,5 +324,6 @@ Documented exit codes, and every error carries a concrete remedy.
 - `robcbi` is archived on CRAN, so the `cubinf` wrapper cannot be exercised
   without building it from the CRAN archive.
 
-[Unreleased]: https://github.com/Aakarsh751/robstattm-py/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Aakarsh751/robstattm-py/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Aakarsh751/robstattm-py/releases/tag/v0.2.1
 [0.1.0]: https://github.com/Aakarsh751/robstattm-py/releases/tag/v0.1.0

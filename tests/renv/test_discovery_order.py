@@ -12,6 +12,7 @@ import pytest
 
 from robstattm_py._renv.discovery import discover
 from robstattm_py._renv.errors import ArchMismatchError, InvalidRHomeError
+from robstattm_py._renv.state import PINNED, State
 
 from .conftest import make_conda_prefix, make_probe, make_r_home
 
@@ -217,6 +218,33 @@ def test_mode_system_ignores_the_provisioned_environment(tmp_path):
     )
     assert discover(probe=probe, mode="system").info.path == system_r
     assert discover(probe=probe, mode="auto").info.source == "provisioned"
+
+
+def test_pinned_r_is_used_from_then_on(tmp_path):
+    """``setup --use-system-r`` records a choice. It must beat every rung but the override."""
+    rtm_home = tmp_path / "rtm"
+    (rtm_home / "envs" / "r" / "conda-meta").mkdir(parents=True)
+    make_r_home(rtm_home / "envs" / "r" / "lib", "R", system="Linux")
+    chosen = make_r_home(tmp_path, "chosen-R", system="Linux")
+    other = make_r_home(tmp_path, "other-R", system="Linux")
+    probe = _linux_probe(
+        tmp_path, environ={"ROBSTATTM_HOME": str(rtm_home), "R_HOME": str(other)}
+    )
+    assert discover(probe=probe).info.source == "provisioned"
+
+    State(status="ready", spec_hash=PINNED, r_home=str(chosen)).save(probe)
+    assert discover(probe=probe).info.path == chosen
+    # Choosing again starts a fresh search, so the earlier choice does not count.
+    assert discover(probe=probe, mode="system").info.path == other
+
+
+def test_pinned_r_that_was_removed_is_skipped(tmp_path):
+    other = make_r_home(tmp_path, "other-R", system="Linux")
+    probe = _linux_probe(
+        tmp_path, environ={"ROBSTATTM_HOME": str(tmp_path / "rtm"), "R_HOME": str(other)}
+    )
+    State(status="ready", spec_hash=PINNED, r_home=str(tmp_path / "gone")).save(probe)
+    assert discover(probe=probe).info.path == other
 
 
 def test_mode_provisioned_ignores_system_installs(tmp_path):

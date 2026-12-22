@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from robstattm_py._renv import discover_only, paths, provision, state, validate_r_home
+from robstattm_py._renv.discovery import discover
 from robstattm_py._renv.errors import EXIT_CONFIRM_REQUIRED, EXIT_OK, RenvError
 from robstattm_py._renv.probe import Probe
 
@@ -81,7 +82,8 @@ def _confirm(args) -> bool:
 
 def _use_system_r(args) -> int:
     """Pin an already-installed R instead of downloading one."""
-    result = discover_only()
+    # A fresh search: neither the private R nor an earlier choice counts.
+    result = discover(mode="system")
     info = result.info
     if info is None:
         raise RenvError(
@@ -92,7 +94,7 @@ def _use_system_r(args) -> int:
 
     state.State(
         status="ready",
-        spec_hash="system",
+        spec_hash=state.PINNED,
         r_home=str(info.path),
         r_version=info.version_string,
         subdir="system",
@@ -144,7 +146,7 @@ def _pin_r_at_path() -> int:
     info = validate_r_home(Path(raw).expanduser(), probe=Probe.current(), source="user")
     state.State(
         status="ready",
-        spec_hash="system",
+        spec_hash=state.PINNED,
         r_home=str(info.path),
         r_version=info.version_string,
         subdir="system",

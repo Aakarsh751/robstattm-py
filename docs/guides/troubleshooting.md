@@ -30,7 +30,7 @@ Python
   executable     C:\Python312\python.exe
   virtualenv     no
   platform       win-64
-  robstattm-py   0.1.0
+  robstattm-py   0.2.1
 
 rpy2
   version        3.6.6
